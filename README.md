@@ -59,28 +59,33 @@ da conferência, e o que a IA não conseguiu decidir aparece em branco, com um a
   <img alt="Formulário Confira o lançamento 1 de 2, preenchido pela IA: projeto Aurora Vault, conta brave, tipo Retirada, valor 70 dólares, data de hoje" src="docs/imagens/ia-2-conferir.png" width="49%" />
 </p>
 
-**Visão geral.** Quatro indicadores, as tarefas do dia e a distribuição do capital por
-projeto. Cada número tem uma interrogação que explica como é calculado.
+**Visão geral.** Airdrops ganhos, exposição e resultado com ROI, e a curva do resultado ao
+longo do tempo. Cada número tem uma interrogação que explica como é calculado.
 
-<img alt="Painel: capital depositado, exposição atual, resultado e tarefas pendentes, com a lista de tarefas do dia e o capital por projeto" width="1902" src="https://github.com/user-attachments/assets/f33f357f-04af-496f-a45a-01da08d446c1" />
+<img alt="Visão geral: airdrops ganhos, exposição atual e resultado com ROI, e o gráfico do resultado ao longo do tempo" src="docs/imagens/visao-geral.png" />
 
-**Projetos.** Busca e filtros de status, categoria e prioridade. Cada card destaca o
-resultado, com cor e seta indicando a direção.
+**Projetos.** Busca e filtros de categoria e prioridade, com os projetos ativos prontos para
+entrar no farm.
 
-<img alt="Lista de projetos em cards, com busca e filtros, cada card mostrando resultado, exposição e capital depositado" width="1902" src="https://github.com/user-attachments/assets/bdcd10b2-ab2f-4620-928e-d936cbed4119" />
+<img alt="Todos os projetos: busca, filtros de categoria e prioridade e os cards dos projetos ativos fora do farm" src="docs/imagens/projetos.png" />
 
 **Contas.** A mesma carteira atravessando vários projetos, a visão que a planilha antiga não
 conseguia dar.
 
-<img alt="Tela de contas: seis carteiras com exposição, resultado e pendências de cada uma" width="1917" src="https://github.com/user-attachments/assets/96717cae-de16-4892-b0c5-0e3a383eb3a8" />
+<img alt="Tela de contas: seis carteiras com exposição, resultado e pendências de cada uma" src="docs/imagens/contas.png" />
 
 **Histórico.** Tudo que foi feito, do mais recente para o mais antigo, com filtro por tipo e
 por projeto.
 
-<img alt="Histórico agrupado por dia, com filtros por tipo de lançamento e por projeto" width="1917" src="https://github.com/user-attachments/assets/a3c113ea-7fc9-4182-977c-678a47985abd" />
+<img alt="Histórico agrupado por dia, com filtros por tipo de lançamento e por projeto" src="docs/imagens/historico.png" />
 
-[ADICIONAR AQUI: prints do mural de avisos (rascunho da IA e aba "Treinar a IA"), da janela
-de avisos pendentes e do diálogo "Compartilhar no X" com a escolha da IA]
+**Avisos.** O aviso escrito pela IA a partir do anúncio do projeto, com os destaques, o alerta
+de segurança, o link para o post oficial, o compartilhamento no X e o botão de lido.
+
+<img alt="Mural de avisos: aviso do projeto Extend com título, destaques, alerta sobre sites falsos, resumo e os botões Compartilhar no X e Marcar como lido" src="docs/imagens/avisos.png" />
+
+[ADICIONAR AQUI: prints da aba "Treinar a IA", da janela de avisos pendentes e do diálogo
+"Compartilhar no X" com a escolha da IA]
 
 ## O problema de origem
 
