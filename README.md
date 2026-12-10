@@ -82,7 +82,7 @@ por projeto.
 **Avisos.** O aviso escrito pela IA a partir do anúncio do projeto, com os destaques, o alerta
 de segurança, o link para o post oficial, o compartilhamento no X e o botão de lido.
 
-<img alt="Mural de avisos: aviso do projeto Extend com título, destaques, alerta sobre sites falsos, resumo e os botões Compartilhar no X e Marcar como lido" src="docs/imagens/avisos.png" />
+<img alt="Mural de avisos: aviso do projeto Nebula com título, destaques, alerta sobre golpe, o que fazer e os botões Compartilhar no X e Marcar como lido" src="docs/imagens/avisos.png" />
 
 **Treinar a IA.** Regras, textos de referência e o treino próprio do post do X. Tudo vai junto
 em cada pedido, sem ajustar o modelo.
