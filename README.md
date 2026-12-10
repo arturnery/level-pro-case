@@ -84,8 +84,21 @@ de segurança, o link para o post oficial, o compartilhamento no X e o botão de
 
 <img alt="Mural de avisos: aviso do projeto Extend com título, destaques, alerta sobre sites falsos, resumo e os botões Compartilhar no X e Marcar como lido" src="docs/imagens/avisos.png" />
 
-[ADICIONAR AQUI: prints da aba "Treinar a IA", da janela de avisos pendentes e do diálogo
-"Compartilhar no X" com a escolha da IA]
+**Treinar a IA.** Regras, textos de referência e o treino próprio do post do X. Tudo vai junto
+em cada pedido, sem ajustar o modelo.
+
+<img alt="Diálogo Treinar a IA dos avisos, com as abas Regras, Referências e Post do X e o campo para incluir uma regra" src="docs/imagens/treinar-ia.png" width="70%" />
+
+**Avisos pendentes.** Ao entrar, o membro vê o que ainda não leu. A janela volta até ele marcar
+como lido.
+
+<img alt="Janela Você tem 1 aviso não lido, com o aviso da Nebula, o prazo e os botões Lido, Lembrar depois e Ver no mural" src="docs/imagens/avisos-pendentes.png" width="55%" />
+
+**Post do X escolhido pela IA.** A IA escolhe título, tópicos e alerta a partir do aviso; cada
+@, número e link conferido contra ele. Quem publica pode gerar de novo, voltar ao padrão ou
+ensinar o que melhorar.
+
+<img alt="Diálogo Compartilhar no X com o post escolhido pela IA: título com o @ do projeto, quatro tópicos em seta, o link e a resposta com o convite da comunidade" src="docs/imagens/post-x-ia.png" width="55%" />
 
 ## O problema de origem
 
