@@ -5,7 +5,7 @@
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Neon-336791?logo=postgresql&logoColor=white)
 ![Drizzle](https://img.shields.io/badge/Drizzle-ORM-C5F74F?logo=drizzle&logoColor=black)
 ![LLM](https://img.shields.io/badge/LLM-Gemini%20%2B%20OpenRouter-4285F4?logo=googlegemini&logoColor=white)
-![Unit](https://img.shields.io/badge/testes%20unit%C3%A1rios-564-3FB950)
+![Unit](https://img.shields.io/badge/testes%20unit%C3%A1rios-651-3FB950)
 ![E2E](https://img.shields.io/badge/E2E-Playwright%20no%20CI-2EAD33?logo=playwright&logoColor=white)
 ![Código](https://img.shields.io/badge/c%C3%B3digo-fechado-6E7681)
 
@@ -24,12 +24,12 @@ com IA, operações de trade lidas de print, ranking e calendário de lives.
 
 | | |
 |---|---|
-| Testes unitários (Vitest) | 564 |
+| Testes unitários (Vitest) | 651 |
 | Testes de ponta a ponta (Playwright, no CI) | 8 |
-| Tabelas no PostgreSQL | 29 |
-| Telas | 25 |
-| Commits | ~200, de julho a dezembro de 2026 |
-| Documentação interna | `ARCHITECTURE.md` (~2.300 linhas) e `DEVLOG.md` (~4.100 linhas) |
+| Tabelas no PostgreSQL | 31 |
+| Telas | 28 |
+| Commits | ~240, de julho a dezembro de 2026 |
+| Documentação interna | `ARCHITECTURE.md` (~2.400 linhas) e `DEVLOG.md` (~4.600 linhas) |
 
 ## Testar sem instalar nada
 
@@ -125,6 +125,8 @@ deixou de ser algo que se digita e virou resultado: só existem lançamentos dat
   pontuação.
 - **Tarefas recorrentes** (diária, semanal, mensal, a cada N dias), expandidas por conta e
   calculadas na leitura, sem cron.
+- **Histórico de alterações** gravado por trigger no banco, e não pelas actions: nenhum caminho
+  de código esquece de registrar, e excluir um projeto não apaga o histórico dele.
 - **Metas e recebimentos**, com progresso derivado dos lançamentos.
 - **Todos os projetos e Farmando agora.** Destaques curados pelo admin para adicionar, e a
   carteira do que se está farmando. Sair do farm exige motivo, que vira o status.
@@ -162,7 +164,12 @@ deixou de ser algo que se digita e virou resultado: só existem lançamentos dat
   alvos; a validação recusa operação incoerente e mostra o risco/retorno de cada alvo. O
   resultado em % e em R sai do preço de saída, nunca é digitado.
 - **Ranking da comunidade**, com o mesmo número da Visão geral de cada membro.
-- **Calendário de lives**, com recorrências semanais e quinzenais calculadas na leitura.
+- **Calendário** de lives, avisos, prazos e tarefas, com recorrências calculadas na leitura.
+- **Agendar com IA.** Uma frase como "live toda terça às 20h" abre o formulário preenchido para
+  conferir. O prompt leva a tabela dos próximos 14 dias, para o modelo consultar em vez de
+  calcular a data.
+- **Painel de mercado**, com dados buscados no servidor e guardados em cache, para caber na cota
+  gratuita das fontes mesmo no pior caso.
 
 **Conta e administração**
 
@@ -204,7 +211,7 @@ flowchart TB
         L["lib/<br/>funções puras"]
     end
 
-    DB[("PostgreSQL<br/>29 tabelas")]
+    DB[("PostgreSQL<br/>31 tabelas")]
     IA["Provedores de LLM<br/>Gemini e OpenRouter"]
     EXT["Discord (webhook)<br/>X (link de publicação)"]
 
@@ -234,7 +241,7 @@ flowchart TB
 
 ### Saída de LLM é entrada não confiável
 
-A IA aparece em quatro lugares (lançamento por frase, leitura de print, aviso e post do X),
+A IA aparece em cinco lugares (lançamento por frase, agendamento, leitura de print, aviso e post do X),
 e a regra é a mesma em todos: **a IA sugere, uma função pura confere, a pessoa aprova.**
 
 - **Conferência campo a campo.** No lançamento, cada campo é checado contra os dados reais de
@@ -358,14 +365,14 @@ continua igual.
 
 ## Testes e CI
 
-- **564 testes unitários (Vitest)** sobre o que quebra em silêncio: aritmética de dinheiro e
+- **651 testes unitários (Vitest)** sobre o que quebra em silêncio: aritmética de dinheiro e
   pontos, agregação financeira, recorrência, schemas, a conferência das respostas da IA e a
   disputa entre provedores com `fetch` simulado (modelo travado, sobrecarregado, lixo antes
   da resposta certa, prazo estourado).
 - **8 testes de ponta a ponta (Playwright)** num Chrome de verdade: login, cadastro até o
   depósito aparecer no capital, aviso com IA (ajuste, publicação, treino, post do X) e a
   janela de pendentes do membro.
-- **No CI, a cada push:** typecheck, lint, unitários, build e E2E. O E2E sobe um Postgres
+- **No CI, a cada push:** typecheck, lint, unitários e build. O E2E roda uma vez por mês e sob demanda: sobe um Postgres
   descartável com um tradutor do protocolo HTTP do Neon na frente, e uma IA falsa, sem chave
   nem cota. O primeiro uso já achou um defeito real: em telas de notebook, a barra lateral
   cortava o botão de sair.
@@ -380,7 +387,7 @@ app/              Rotas. Server Components por padrão
   entrar/         Login, cadastro, recuperação, espera por aprovação
 actions/          Server Actions: toda escrita passa por aqui
 db/
-  schema.ts       29 tabelas (Drizzle), com cascatas e FKs compostas
+  schema.ts       31 tabelas (Drizzle), com cascatas e FKs compostas
   queries/        Toda leitura e agregação
 lib/              Funções puras, testáveis sem banco
   money.ts        Aritmética monetária em centavos
@@ -402,7 +409,7 @@ tests/            Vitest
 - [ ] **Exportar todos os dados** pela interface, num formato legível fora daqui.
 - [ ] **Importação da planilha antiga por CSV**, com prévia e gravação transacional.
 - [ ] **Idioma e formato de moeda selecionáveis** (português e inglês).
-- [ ] **Painel de mercado** na área de Trade (em desenvolvimento).
+- [x] Painel de mercado.
 - [x] Testes de ponta a ponta no CI.
 
 ## O que aprendi
