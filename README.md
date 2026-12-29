@@ -5,7 +5,7 @@
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Neon-336791?logo=postgresql&logoColor=white)
 ![Drizzle](https://img.shields.io/badge/Drizzle-ORM-C5F74F?logo=drizzle&logoColor=black)
 ![LLM](https://img.shields.io/badge/LLM-Gemini%20%2B%20OpenRouter-4285F4?logo=googlegemini&logoColor=white)
-![Unit](https://img.shields.io/badge/testes%20unit%C3%A1rios-728-3FB950)
+![Unit](https://img.shields.io/badge/testes%20unit%C3%A1rios-736-3FB950)
 ![E2E](https://img.shields.io/badge/E2E-Playwright%20no%20CI-2EAD33?logo=playwright&logoColor=white)
 ![Código](https://img.shields.io/badge/c%C3%B3digo-fechado-6E7681)
 
@@ -25,10 +25,10 @@ alimentado pela API de outro projeto meu, o [EcoBot](https://github.com/arturner
 
 | | |
 |---|---|
-| Testes unitários (Vitest) | 728 |
+| Testes unitários (Vitest) | 736 |
 | Testes de ponta a ponta (Playwright, mensais no CI) | 8 |
-| Tabelas no PostgreSQL | 32 |
-| Telas | 33 |
+| Tabelas no PostgreSQL | 33 |
+| Telas | 34 |
 | Commits | ~250, de julho a dezembro de 2026 |
 | Documentação interna | `ARCHITECTURE.md` (~2.450 linhas) e `DEVLOG.md` (~4.700 linhas) |
 
@@ -180,7 +180,8 @@ deixou de ser algo que se digita e virou resultado: só existem lançamentos dat
   conferir. O prompt leva a tabela dos próximos 14 dias, para o modelo consultar em vez de
   calcular a data.
 - **Dados econômicos.** 22 indicadores com histórico, explicação e leitura favorável,
-  desfavorável ou mista. O resumo do cenário é um rascunho da IA revisado por quem administra.
+  desfavorável ou mista. O resumo do cenário é um rascunho da IA revisado por quem administra,
+  e cada um fica no histórico, com um placar contra o Bitcoin depois de 1, 7 e 30 dias.
 - **Painel de mercado**, com nove fontes públicas buscadas no servidor e guardadas em cache, para
   caber na cota gratuita mesmo no pior caso. Cada bloco falha sozinho.
 - **Amostra pública**, sem login: área nova nasce trancada, e um teste recusa página ou ação
@@ -226,7 +227,7 @@ flowchart TB
         L["lib/<br/>funções puras"]
     end
 
-    DB[("PostgreSQL<br/>32 tabelas")]
+    DB[("PostgreSQL<br/>33 tabelas")]
     IA["Provedores de LLM<br/>Gemini e OpenRouter"]
     ECO["API do EcoBot<br/>dados econômicos"]
     EXT["Discord (webhook)<br/>X (link de publicação)"]
@@ -399,9 +400,21 @@ número que não está nos dados é descartada, e um administrador revisa antes 
 teste, o modelo trocou uma data e passou. O pedido mudou para agrupar os dados por dia, e a
 revisão humana continua obrigatória.
 
+### O placar não deixa reescrever o passado
+
+Para saber se os resumos acertam, cada um é publicado com um cenário (favorável, misto ou
+desfavorável) e comparado com o Bitcoin 1, 7 e 30 dias depois. O cenário não muda depois de
+publicado: trocar já sabendo o resultado faria o placar mentir. Só o texto pode ser corrigido.
+
+O preço é lido do histórico da corretora no minuto exato, quando alguém abre a página. Medir
+atrasado dá o mesmo número, então não há tarefa agendada para falhar.
+
+**Trade-off:** o Bitcoin se move por muitos motivos, e poucos resumos dizem pouco. Por isso a
+porcentagem só aparece com 20 medições; antes disso, a tela mostra a contagem.
+
 ## Testes e CI
 
-- **728 testes unitários (Vitest)** sobre o que quebra em silêncio: aritmética de dinheiro e
+- **736 testes unitários (Vitest)** sobre o que quebra em silêncio: aritmética de dinheiro e
   pontos, agregação financeira, recorrência, schemas, a conferência das respostas da IA e a
   disputa entre provedores com `fetch` simulado (modelo travado, sobrecarregado, lixo antes
   da resposta certa, prazo estourado).
@@ -424,7 +437,7 @@ app/              Rotas. Server Components por padrão
   entrar/         Login, cadastro, recuperação, espera por aprovação
 actions/          Server Actions: toda escrita passa por aqui
 db/
-  schema.ts       32 tabelas (Drizzle), com cascatas e FKs compostas
+  schema.ts       33 tabelas (Drizzle), com cascatas e FKs compostas
   queries/        Toda leitura e agregação
 lib/              Funções puras, testáveis sem banco
   money.ts        Aritmética monetária em centavos
