@@ -403,8 +403,9 @@ revisão humana continua obrigatória.
 ### O placar não deixa reescrever o passado
 
 Para saber se os resumos acertam, cada um é publicado com um cenário (favorável, misto ou
-desfavorável) e comparado com o Bitcoin 1, 7 e 30 dias depois. O cenário não muda depois de
-publicado: trocar já sabendo o resultado faria o placar mentir. Só o texto pode ser corrigido.
+desfavorável) e comparado com o Bitcoin 1, 7 e 30 dias depois. O cenário sai da mesma regra dos
+indicadores, sem escolha manual, e não muda depois de publicado: trocar já sabendo o resultado
+faria o placar mentir. Só o texto pode ser corrigido.
 
 O preço é lido do histórico da corretora no minuto exato, quando alguém abre a página. Medir
 atrasado dá o mesmo número, então não há tarefa agendada para falhar.
