@@ -5,14 +5,15 @@
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Neon-336791?logo=postgresql&logoColor=white)
 ![Drizzle](https://img.shields.io/badge/Drizzle-ORM-C5F74F?logo=drizzle&logoColor=black)
 ![LLM](https://img.shields.io/badge/LLM-Gemini%20%2B%20OpenRouter-4285F4?logo=googlegemini&logoColor=white)
-![Unit](https://img.shields.io/badge/testes%20unit%C3%A1rios-651-3FB950)
+![Unit](https://img.shields.io/badge/testes%20unit%C3%A1rios-728-3FB950)
 ![E2E](https://img.shields.io/badge/E2E-Playwright%20no%20CI-2EAD33?logo=playwright&logoColor=white)
 ![Código](https://img.shields.io/badge/c%C3%B3digo-fechado-6E7681)
 
 Plataforma de uma comunidade de cripto para quem farma airdrops em várias carteiras ao mesmo
 tempo: quanto foi aportado, o que precisa ser feito hoje e qual o resultado real, por projeto
 e por conta. Em volta desse núcleo financeiro, a comunidade ganhou um mural de avisos escrito
-com IA, operações de trade lidas de print, ranking e calendário de lives.
+com IA, operações de trade lidas de print, ranking, calendário e um painel de dados econômicos
+alimentado pela API de outro projeto meu, o [EcoBot](https://github.com/arturnery/discord-eco-bot).
 
 > **Este repositório é a vitrine do projeto, não o código.** O Level Pro é trabalho
 > freelancer para a [Level Cripto](https://www.levelcripto.com.br) e está em uso pela
@@ -24,12 +25,12 @@ com IA, operações de trade lidas de print, ranking e calendário de lives.
 
 | | |
 |---|---|
-| Testes unitários (Vitest) | 651 |
-| Testes de ponta a ponta (Playwright, no CI) | 8 |
-| Tabelas no PostgreSQL | 31 |
-| Telas | 28 |
-| Commits | ~240, de julho a dezembro de 2026 |
-| Documentação interna | `ARCHITECTURE.md` (~2.400 linhas) e `DEVLOG.md` (~4.600 linhas) |
+| Testes unitários (Vitest) | 728 |
+| Testes de ponta a ponta (Playwright, mensais no CI) | 8 |
+| Tabelas no PostgreSQL | 32 |
+| Telas | 33 |
+| Commits | ~250, de julho a dezembro de 2026 |
+| Documentação interna | `ARCHITECTURE.md` (~2.450 linhas) e `DEVLOG.md` (~4.700 linhas) |
 
 ## Testar sem instalar nada
 
@@ -43,6 +44,9 @@ senha:  teste@1234
 A conta vem com projetos, lançamentos e tarefas fictícios, isolados dela. Pode criar, editar
 e excluir à vontade. Nome e senha ficam travados, porque valem para todo mundo que entra pelo
 mesmo login.
+
+Sem login, a **[amostra pública](https://level-pro-app.vercel.app/conhecer)** abre o painel de mercado e o
+calendário, com o resto trancado.
 
 Para ver a IA: **Lançar com IA**, na Visão geral, com uma frase como *"retirei $70 da
 Meridian na conta brave e depositei na Nebula na mesma conta"*. A conta brave não está
@@ -83,6 +87,11 @@ por projeto.
 de segurança, o link para o post oficial, o compartilhamento no X e o botão de lido.
 
 <img alt="Mural de avisos: aviso do projeto Nebula com título, destaques, alerta sobre golpe, o que fazer e os botões Compartilhar no X e Marcar como lido" src="docs/imagens/avisos.png" />
+
+**Dados econômicos.** O último resultado de cada indicador, a tendência e a leitura para cripto,
+com a agenda dos próximos dados ao lado.
+
+<img alt="Quadro de dados econômicos: indicadores de inflação e juros com resultado, minigráfico e selo favorável, desfavorável ou estável, e a lista dos próximos dados" src="docs/imagens/dados-economicos.png" />
 
 **Treinar a IA.** Regras, textos de referência e o treino próprio do post do X. Tudo vai junto
 em cada pedido, sem ajustar o modelo.
@@ -127,6 +136,7 @@ deixou de ser algo que se digita e virou resultado: só existem lançamentos dat
   calculadas na leitura, sem cron.
 - **Histórico de alterações** gravado por trigger no banco, e não pelas actions: nenhum caminho
   de código esquece de registrar, e excluir um projeto não apaga o histórico dele.
+- **Busca na blockchain.** Pela wallet, sugere depósitos, retiradas e volume para conferir.
 - **Metas e recebimentos**, com progresso derivado dos lançamentos.
 - **Todos os projetos e Farmando agora.** Destaques curados pelo admin para adicionar, e a
   carteira do que se está farmando. Sair do farm exige motivo, que vira o status.
@@ -164,12 +174,17 @@ deixou de ser algo que se digita e virou resultado: só existem lançamentos dat
   alvos; a validação recusa operação incoerente e mostra o risco/retorno de cada alvo. O
   resultado em % e em R sai do preço de saída, nunca é digitado.
 - **Ranking da comunidade**, com o mesmo número da Visão geral de cada membro.
-- **Calendário** de lives, avisos, prazos e tarefas, com recorrências calculadas na leitura.
+- **Calendário** de lives, avisos, prazos e tarefas, com recorrências calculadas na leitura, e os dados
+  econômicos dos EUA, que se atualizam com a página aberta quando um resultado é esperado.
 - **Agendar com IA.** Uma frase como "live toda terça às 20h" abre o formulário preenchido para
   conferir. O prompt leva a tabela dos próximos 14 dias, para o modelo consultar em vez de
   calcular a data.
-- **Painel de mercado**, com dados buscados no servidor e guardados em cache, para caber na cota
-  gratuita das fontes mesmo no pior caso.
+- **Dados econômicos.** 22 indicadores com histórico, explicação e leitura favorável,
+  desfavorável ou mista. O resumo do cenário é um rascunho da IA revisado por quem administra.
+- **Painel de mercado**, com nove fontes públicas buscadas no servidor e guardadas em cache, para
+  caber na cota gratuita mesmo no pior caso. Cada bloco falha sozinho.
+- **Amostra pública**, sem login: área nova nasce trancada, e um teste recusa página ou ação
+  sem verificação de sessão.
 
 **Conta e administração**
 
@@ -211,8 +226,9 @@ flowchart TB
         L["lib/<br/>funções puras"]
     end
 
-    DB[("PostgreSQL<br/>31 tabelas")]
+    DB[("PostgreSQL<br/>32 tabelas")]
     IA["Provedores de LLM<br/>Gemini e OpenRouter"]
+    ECO["API do EcoBot<br/>dados econômicos"]
     EXT["Discord (webhook)<br/>X (link de publicação)"]
 
     P -->|Dataset pronto| V
@@ -224,6 +240,7 @@ flowchart TB
     Q --> DB
     A -->|texto mínimo, sem ids nem carteiras| IA
     A --> EXT
+    P -->|chave só no servidor| ECO
 
     style L fill:#1f6feb,color:#fff
     style DB fill:#336791,color:#fff
@@ -241,7 +258,8 @@ flowchart TB
 
 ### Saída de LLM é entrada não confiável
 
-A IA aparece em cinco lugares (lançamento por frase, agendamento, leitura de print, aviso e post do X),
+A IA aparece em seis lugares (lançamento e agenda por frase, leitura de print, aviso, post do X
+e resumo econômico),
 e a regra é a mesma em todos: **a IA sugere, uma função pura confere, a pessoa aprova.**
 
 - **Conferência campo a campo.** No lançamento, cada campo é checado contra os dados reais de
@@ -356,23 +374,42 @@ cópia de produção (que guarda e-mails e hashes de terceiros). Scripts escolhe
 `--producao`, nunca editando `.env`. Antes de migração ou mudança de cálculo, um backup do
 banco de produção roda primeiro: nem o rollback da Vercel nem o git alcançam o banco.
 
-### Entrada manual, sem leitura on-chain
+### Entrada manual primeiro, blockchain como sugestão
 
-Nada de RPC, API de exchange ou cotação automática. Um farmer opera em várias redes, e cada
-integração é um ponto de falha que envelhece sozinho. O LLM não muda isso: ele só transforma
-em campos o que a pessoa escreveu. Se todos os provedores caírem, o formulário manual
-continua igual.
+O registro manual é a base: o sistema funciona inteiro sem depender de nada externo. A busca
+na blockchain veio depois, com a mesma regra da IA: ela **sugere**, e a pessoa confere antes de
+salvar. A pessoa informa a wallet, o sistema lê as transferências (Alchemy, em BSC, Base e
+Robinhood Chain) e propõe depósitos, retiradas e volume, com data e valor em dólar. A wallet só
+sai do servidor quando a pessoa pede a busca, e o que já foi importado não entra duas vezes.
+
+**Trade-off:** cobre só três redes, e classificar uma transação pelo que entrou e saiu erra
+casos como o troco de um depósito, que parecia uma troca. Por isso nada entra sozinho.
+
+### A leitura do dado econômico é regra, não IA
+
+A aba Dados econômicos diz se um resultado é favorável para cripto. Pedir isso a um modelo
+daria respostas diferentes para o mesmo número. A leitura é uma função pura: compara com a
+previsão do mercado ou, sem ela, com o valor anterior. Emprego e atividade são sempre
+"mistos", porque um número fraco pode antecipar corte de juros e também indicar economia pior.
+
+A IA entra só na redação do resumo: recebe os números com a leitura já decidida, resposta com
+número que não está nos dados é descartada, e um administrador revisa antes de publicar.
+
+**Trade-off:** a conferência garante que o número existe, não que está no lugar certo. Num
+teste, o modelo trocou uma data e passou. O pedido mudou para agrupar os dados por dia, e a
+revisão humana continua obrigatória.
 
 ## Testes e CI
 
-- **651 testes unitários (Vitest)** sobre o que quebra em silêncio: aritmética de dinheiro e
+- **728 testes unitários (Vitest)** sobre o que quebra em silêncio: aritmética de dinheiro e
   pontos, agregação financeira, recorrência, schemas, a conferência das respostas da IA e a
   disputa entre provedores com `fetch` simulado (modelo travado, sobrecarregado, lixo antes
   da resposta certa, prazo estourado).
 - **8 testes de ponta a ponta (Playwright)** num Chrome de verdade: login, cadastro até o
   depósito aparecer no capital, aviso com IA (ajuste, publicação, treino, post do X) e a
   janela de pendentes do membro.
-- **No CI, a cada push:** typecheck, lint, unitários e build. O E2E roda uma vez por mês e sob demanda: sobe um Postgres
+- **No CI, a cada push:** typecheck, lint, unitários e build. O E2E roda uma vez por mês e sob
+  demanda, porque leva minutos e falhava sem defeito em máquina lenta. Ele sobe um Postgres
   descartável com um tradutor do protocolo HTTP do Neon na frente, e uma IA falsa, sem chave
   nem cota. O primeiro uso já achou um defeito real: em telas de notebook, a barra lateral
   cortava o botão de sair.
@@ -387,7 +424,7 @@ app/              Rotas. Server Components por padrão
   entrar/         Login, cadastro, recuperação, espera por aprovação
 actions/          Server Actions: toda escrita passa por aqui
 db/
-  schema.ts       31 tabelas (Drizzle), com cascatas e FKs compostas
+  schema.ts       32 tabelas (Drizzle), com cascatas e FKs compostas
   queries/        Toda leitura e agregação
 lib/              Funções puras, testáveis sem banco
   money.ts        Aritmética monetária em centavos
