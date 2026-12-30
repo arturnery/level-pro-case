@@ -5,7 +5,7 @@
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Neon-336791?logo=postgresql&logoColor=white)
 ![Drizzle](https://img.shields.io/badge/Drizzle-ORM-C5F74F?logo=drizzle&logoColor=black)
 ![LLM](https://img.shields.io/badge/LLM-Gemini%20%2B%20OpenRouter-4285F4?logo=googlegemini&logoColor=white)
-![Unit](https://img.shields.io/badge/testes%20unit%C3%A1rios-736-3FB950)
+![Unit](https://img.shields.io/badge/testes%20unit%C3%A1rios-743-3FB950)
 ![E2E](https://img.shields.io/badge/E2E-Playwright%20no%20CI-2EAD33?logo=playwright&logoColor=white)
 ![Código](https://img.shields.io/badge/c%C3%B3digo-fechado-6E7681)
 
@@ -25,7 +25,7 @@ alimentado pela API de outro projeto meu, o [EcoBot](https://github.com/arturner
 
 | | |
 |---|---|
-| Testes unitários (Vitest) | 736 |
+| Testes unitários (Vitest) | 743 |
 | Testes de ponta a ponta (Playwright, mensais no CI) | 8 |
 | Tabelas no PostgreSQL | 33 |
 | Telas | 34 |
@@ -166,6 +166,8 @@ deixou de ser algo que se digita e virou resultado: só existem lançamentos dat
   Comentários de quem publica viram regras do treino próprio dessa tarefa.
 - **Resultado de um airdrop**, com lucro em dólar, ROI sobre o capital usado e a opinião de
   quem posta, no limite de 280 caracteres calculado na hora.
+- **Arte dos pontos**, uma por projeto: total, ganho da semana e últimas medições, desenhada no navegador
+  para copiar e colar no post.
 - Sem API do X: é o link de publicação, e quem publica é a pessoa.
 
 **Trade e comunidade**
@@ -415,7 +417,7 @@ porcentagem só aparece com 20 medições; antes disso, a tela mostra a contagem
 
 ## Testes e CI
 
-- **736 testes unitários (Vitest)** sobre o que quebra em silêncio: aritmética de dinheiro e
+- **743 testes unitários (Vitest)** sobre o que quebra em silêncio: aritmética de dinheiro e
   pontos, agregação financeira, recorrência, schemas, a conferência das respostas da IA e a
   disputa entre provedores com `fetch` simulado (modelo travado, sobrecarregado, lixo antes
   da resposta certa, prazo estourado).
